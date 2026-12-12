@@ -157,9 +157,18 @@ public class TreeNode {
      * @date 2022/11/25 22:30
      */
     public boolean validateEqualsBalances(TreeNode oldRoot) {
+        if (oldRoot == null) {
+            return false;
+        }
+
         Map<String, BigDecimal> oldBalances = oldRoot.getBalances();
+        if (oldBalances == null || oldBalances.size() != balances.size()) {
+            return false;
+        }
+
         for (Map.Entry<String, BigDecimal> entry : balances.entrySet()) {
-            if(oldBalances.get(entry.getKey()).compareTo(entry.getValue()) != 0){
+            BigDecimal oldValue = oldBalances.get(entry.getKey());
+            if (oldValue == null || entry.getValue() == null || oldValue.compareTo(entry.getValue()) != 0) {
                 return false;
             }
         }
